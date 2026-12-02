@@ -17,13 +17,13 @@ Plataforma web para cargar clientes, armar las colectas diarias, asignar chofere
 > El plan Free permite 2 proyectos activos. Si ya usás uno para otro sistema, este sería el segundo.
 
 ### 2. Crear la base de datos
-En Supabase: **SQL Editor → New query**. Ejecutá estos archivos **en orden**, copiando y pegando el contenido completo de cada uno y presionando **Run**:
+En Supabase: **SQL Editor → New query**. Ejecutá este archivo, copiando y pegando el contenido completo de cada uno y presionando **Run**:
 
 | Orden | Archivo | Qué hace |
 |---|---|---|
 | 1 | `sql/01_esquema.sql` | Crea las tablas, las funciones y los permisos. |
-| 2 | `sql/02_datos_iniciales.sql` | Carga los **235 clientes activos** y los **591 choferes con circulación "Habilitado"** de los Excel de Entregar. |
-| 3 | `sql/03_primer_administrador.sql` | Crea tu usuario administrador. **Antes de ejecutarlo, cambiá el usuario, el nombre y la contraseña.** |
+| 2 | — | El primer administrador se crea desde la web: la primera vez que se abre el sistema aparece la pantalla **Configuración inicial**. |
+| 3 | — | Clientes y choferes se cargan desde la web: **Importar clientes** (Excel de clientes de Entregar) y **Choferes → Importar** (Excel de choferes). |
 
 Los tres archivos se pueden volver a ejecutar sin duplicar ni borrar datos.
 

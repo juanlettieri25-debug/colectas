@@ -195,7 +195,9 @@ function evaluar(f) {
     }
     delete f.zonaOriginal;
   } else if (f.d.zona && !app.zonas.includes(f.d.zona)) f.errores.push(`La zona "${f.d.zona}" no existe`);
-  if (f.d.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.d.email)) f.errores.push('Email no válido');
+  if (f.d.email && f.d.email.split(/[,;\s]+/).filter(Boolean).some((m) => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m))) {
+    f.avisos.push('Revisá el email: no parece válido (se guarda igual)');
+  }
   const n = normalizar(f.d.nombre);
   f.existente = n ? porNorm.get(n) || null : null;
   const anterior = st.filas.find((o) => o !== f && o.fila < f.fila && normalizar(o.d.nombre) === n);

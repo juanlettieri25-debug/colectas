@@ -376,7 +376,9 @@ begin
   if v_nombre is null then raise exception 'El nombre del cliente es obligatorio.'; end if;
   if length(v_nombre) > 150 then raise exception 'El nombre del cliente es demasiado largo.'; end if;
   if public._t(p, 'domicilio') is null then raise exception 'El domicilio es obligatorio.'; end if;
-  if public._t(p, 'email') is not null and public._t(p, 'email') !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then
+  -- se aceptan varios emails separados por coma o punto y coma
+  if exists (select 1 from regexp_split_to_table(coalesce(public._t(p, 'email'), ''), '[,;[:space:]]+') x
+              where x <> '' and x !~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$') then
     raise exception 'El email "%" no es válido.', public._t(p, 'email');
   end if;
   v_zona := public._zona_valida(public._t(p, 'zona'));
